@@ -2,7 +2,8 @@
 
 > *「ホ ト エ」.*  
 > &nbsp; Built with Qt6 (PySide6 + QtWebEngine) on the wlr-layer-shell protocol  
-> &nbsp; [Main repo](https://github.com/KartofellFirst/Hotoe)
+> &nbsp; [Main repo](https://github.com/Hotoe/Main)
+> &nbsp; [HotoeCLI](https://github.com/Hotoe/HotoeCLI)
 
 **Requirements**
 ---
@@ -67,9 +68,10 @@ step-by-step engine logic:
 (On release you put _fxAPI.js_ and _EngineFiles.zip_ or _EngineExecutableStandalone_ separately)
 
 ## Learn more about EWAs and the Hotoe-Engine
-- [Hotoe-MacOS](https://github.com/KartofellFirst/Hotoe-MacOS) 
-- [Hotoe-Windows](https://github.com/FaultedSapiens/Hotoe-Windows) 
-- [Main repo](https://github.com/KartofellFirst/Hotoe)
+- [HotoeCLI](https://github.com/Hotoe/HotoeCLI)
+- [Hotoe-MacOS](https://github.com/Hotoe/Hotoe-MacOS) 
+- [Hotoe-Windows](https://github.com/Hotoe/Hotoe-Windows) 
+- [Main repo](https://github.com/Hotoe/Main)
 
 ---
 

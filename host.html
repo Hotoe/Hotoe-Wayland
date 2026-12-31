@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+    html, body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background: transparent;
+    }
+    iframe {
+        position: fixed;
+        left: 0; top: 0;
+        width: 100vw; height: 100vh;
+        border: 0;
+        background: transparent;
+        pointer-events: none;
+    }
+</style>
+</head>
+<body>
+<script>
+const frames = new Map()
+const timers = new Map()
+
+function toEngine(frame, msg) { window.webkit.messageHandlers.busMessage.postMessage(JSON.stringify({ frame, msg }));}
+
+function alive(id) { clearTimeout(timers.get(id)); timers.delete(id);}
+
+function watch(id, ms) {
+    alive(id);
+    timers.set(id, setTimeout(() => {
+        const el = frames.get(id);
+        if (!el) return;
+        el.style.display = 'none';
+        toEngine(id, JSON.stringify({ watchdog: 'closed', frame: id, app: el.src }));
+        setTimeout(() => toEngine(id, JSON.stringify({ fxAPICall: { CLOSE: true } })), 200);
+    }, ms));
+}
+window.hotoe = {
+    add(id, url) {
+        const el = document.createElement('iframe');
+        el.addEventListener('load', () => watch(id, 3000));
+        el.src = url;
+        frames.set(id, el);
+        document.body.appendChild(el);
+        watch(id, 10000);
+    },
+    remove(id) {
+        alive(id);
+        frames.get(id)?.remove();
+        frames.delete(id);
+    },
+    send(id, packet) {
+        for (const [key, el] of frames)
+          if (id === null || id === key) el.contentWindow.postMessage({ hotoe: packet }, '*');
+    },
+    activate(id) {
+        for (const [key, el] of frames) el.style.pointerEvents = key === id ? 'auto' : 'none';
+    }
+};
+
+window.addEventListener('message', event => {
+    if (event.origin !== 'file://') return;
+    if (typeof event.data?.hotoeOut !== 'string') return;
+    for (const [id, el] of frames) if (el.contentWindow === event.source) { alive(id); return toEngine(id, event.data.hotoeOut); }
+});
+</script>
+</body>
+</html>
